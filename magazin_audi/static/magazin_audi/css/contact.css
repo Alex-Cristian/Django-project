@@ -1,0 +1,88 @@
+body {
+	color: #e0e0e0;
+	font-family: "Segoe UI", Arial, sans-serif;			
+    padding: 2rem;
+}
+
+.contact-form {
+	max-width: 600px;
+	margin: 0 auto;
+	background-color: #1a1a1a;
+	padding: 2rem;
+	border-radius: 10px;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.field {
+	margin-bottom: 1rem;
+}
+
+.field label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+	color: #ccc;
+}
+
+.field input,
+.field select,
+.field textarea {
+	width: 100%;
+	padding: 0.5rem;
+	background-color: #111;
+	color: #fff;
+	border: 1px solid #333;
+	border-radius: 6px;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+	outline: none;
+	border-color: #a00;
+	background-color: #161616;
+}
+
+.help {
+	display: block;
+	color: #777;
+	font-size: 0.85rem;
+	margin-top: 0.25rem;
+}
+
+.field ul.errorlist {
+	color: #ff4d4d;
+	list-style: none;
+	margin: 0.25rem 0 0;
+	padding: 0;
+    font-size: 0.9rem;
+}
+
+.btn-submit {
+	display: block;
+	width: 100%;
+	padding: 0.7rem;
+	background-color: #a00;
+	color: #fff;
+	font-weight: bold;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+	background-color: #c00;
+}
+
+.alert {
+	background: #330000;
+	color: #ff4d4d;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	margin-bottom: 1rem;
+	border: 1px solid #660000;	
+}

@@ -1,0 +1,12 @@
+{% load static %}
+<article class="vehicle">
+  <a class="vehicle-link" href="{% url 'magazin_audi:produs_detaliu' cfg.pk %}">
+    {% if cfg.imagine_nume %}<img loading="lazy" src="{% static 'magazin_audi/imagini/' %}{{ cfg.imagine_nume }}" alt="">{% endif %}
+    <div class="vehicle-info"><span class="small">{{ cfg.versiune.model.caroserie }}</span>
+      <h3>Audi {{ cfg.versiune.model.nume }} {{ cfg.versiune.nume }}</h3>
+      <p>{{ cfg.culoare }} · {{ cfg.versiune.motor }}</p>
+      <div class="price-row"><strong>{{ cfg.pret_total|floatformat:"-2g" }} €</strong><span aria-hidden="true">↗</span></div>
+    </div>
+  </a>
+  {% if removable %}<form class="remove" method="post">{% csrf_token %}<input type="hidden" name="produs" value="{{ cfg.pk }}"><button type="submit" class="text-link" name="actiune" value="elimina">Elimină din selecție</button></form>{% endif %}
+</article>

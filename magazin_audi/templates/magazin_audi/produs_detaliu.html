@@ -1,0 +1,13 @@
+{% extends "magazin_audi/baza.html" %}
+{% load static %}
+{% block title %}Audi {{ produs.versiune.model.nume }} {{ produs.versiune.nume }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'magazin_audi:produse' %}">← Catalog Audi</a>
+<div class="detail">
+  {% if produs.imagine_nume %}<img src="{% static 'magazin_audi/imagini/' %}{{ produs.imagine_nume }}" alt="Audi {{ produs.versiune.model.nume }}, {{ produs.culoare }}">{% endif %}
+  <div><span class="small">{{ produs.versiune.model.caroserie }}</span><h1>Audi {{ produs.versiune.model.nume }} {{ produs.versiune.nume }}</h1>
+  <p class="big-price">{{ produs.pret_total|floatformat:"-2g" }} €</p>
+  <dl><dt>Motor</dt><dd>{{ produs.versiune.motor }}</dd><dt>Transmisie</dt><dd>{{ produs.versiune.transmisie }}</dd><dt>Culoare</dt><dd>{{ produs.culoare }}</dd><dt>Interior</dt><dd>{{ produs.interior|default:"—" }}</dd><dt>Jante</dt><dd>{{ produs.jante }}</dd>
+  {% if produs.optiuni.all %}<dt>Opțiuni</dt><dd>{{ produs.optiuni.all|join:", " }}</dd>{% endif %}</dl>
+  {% if salvat %}<a class="btn" href="{% url 'magazin_audi:cos_virtual' %}">Vezi selecția mea →</a>{% else %}<form method="post" action="{% url 'magazin_audi:cos_virtual' %}">{% csrf_token %}<input type="hidden" name="produs" value="{{ produs.pk }}"><button name="actiune" value="adauga">Adaugă în selecție</button></form>{% endif %}</div>
+</div>{% endblock %}

@@ -1,0 +1,577 @@
+[
+  {
+    "model": "magazin_audi.categorie",
+    "pk": 1,
+    "fields": {
+      "nume": "SUV",
+      "culoare": null,
+      "icon_fa": null,
+      "imagine": "categorii/suv.jpg"
+    }
+  },
+  {
+    "model": "magazin_audi.categorie",
+    "pk": 2,
+    "fields": {
+      "nume": "Sedan",
+      "culoare": null,
+      "icon_fa": null,
+      "imagine": "categorii/sedan.jpg"
+    }
+  },
+  {
+    "model": "magazin_audi.categorie",
+    "pk": 3,
+    "fields": {
+      "nume": "Hatchback",
+      "culoare": null,
+      "icon_fa": null,
+      "imagine": "categorii/hatchback.jpg"
+    }
+  },
+  {
+    "model": "magazin_audi.model",
+    "pk": 6,
+    "fields": {
+      "nume": "A3",
+      "caroserie": "Hatchback",
+      "an_start": 2019,
+      "an_sfarsit": null,
+      "categorie": 3
+    }
+  },
+  {
+    "model": "magazin_audi.model",
+    "pk": 7,
+    "fields": {
+      "nume": "A4",
+      "caroserie": "Sedan",
+      "an_start": 2016,
+      "an_sfarsit": null,
+      "categorie": 2
+    }
+  },
+  {
+    "model": "magazin_audi.model",
+    "pk": 8,
+    "fields": {
+      "nume": "A6",
+      "caroserie": "Sedan",
+      "an_start": 2018,
+      "an_sfarsit": null,
+      "categorie": 2
+    }
+  },
+  {
+    "model": "magazin_audi.model",
+    "pk": 9,
+    "fields": {
+      "nume": "Q5",
+      "caroserie": "SUV",
+      "an_start": 2017,
+      "an_sfarsit": null,
+      "categorie": 1
+    }
+  },
+  {
+    "model": "magazin_audi.model",
+    "pk": 10,
+    "fields": {
+      "nume": "Q8",
+      "caroserie": "SUV",
+      "an_start": 2019,
+      "an_sfarsit": null,
+      "categorie": 1
+    }
+  },
+  {
+    "model": "magazin_audi.versiune",
+    "pk": 6,
+    "fields": {
+      "model": 6,
+      "nume": "Sportback",
+      "motor": "1.5 TFSI",
+      "transmisie": "S tronic",
+      "tractiune": "fata",
+      "pret_baza": "28000.00"
+    }
+  },
+  {
+    "model": "magazin_audi.versiune",
+    "pk": 7,
+    "fields": {
+      "model": 7,
+      "nume": "S line",
+      "motor": "2.0 TDI 190",
+      "transmisie": "S tronic",
+      "tractiune": "quattro",
+      "pret_baza": "35000.00"
+    }
+  },
+  {
+    "model": "magazin_audi.versiune",
+    "pk": 8,
+    "fields": {
+      "model": 8,
+      "nume": "Business",
+      "motor": "2.0 TDI 204",
+      "transmisie": "S tronic",
+      "tractiune": "fata",
+      "pret_baza": "47000.00"
+    }
+  },
+  {
+    "model": "magazin_audi.versiune",
+    "pk": 9,
+    "fields": {
+      "model": 9,
+      "nume": "Advanced",
+      "motor": "2.0 TFSI",
+      "transmisie": "S tronic",
+      "tractiune": "quattro",
+      "pret_baza": "52000.00"
+    }
+  },
+  {
+    "model": "magazin_audi.versiune",
+    "pk": 10,
+    "fields": {
+      "model": 10,
+      "nume": "e-tron",
+      "motor": "Electric",
+      "transmisie": "Automata",
+      "tractiune": "quattro",
+      "pret_baza": "75000.00"
+    }
+  },
+  {
+    "model": "magazin_audi.optiune",
+    "pk": 6,
+    "fields": {
+      "cod": "PK-TECH",
+      "nume": "Pachet Tehnologie",
+      "categorie": "tehnologie",
+      "pret": "1800.00",
+      "activa": true
+    }
+  },
+  {
+    "model": "magazin_audi.optiune",
+    "pk": 7,
+    "fields": {
+      "cod": "JANTE-19",
+      "nume": "Jante 19\"",
+      "categorie": "exterior",
+      "pret": "1200.00",
+      "activa": true
+    }
+  },
+  {
+    "model": "magazin_audi.optiune",
+    "pk": 8,
+    "fields": {
+      "cod": "SUNROOF",
+      "nume": "Trapa panoramica",
+      "categorie": "exterior",
+      "pret": "1500.00",
+      "activa": true
+    }
+  },
+  {
+    "model": "magazin_audi.optiune",
+    "pk": 9,
+    "fields": {
+      "cod": "LED-MTX",
+      "nume": "Faruri Matrix LED",
+      "categorie": "tehnologie",
+      "pret": "2000.00",
+      "activa": true
+    }
+  },
+  {
+    "model": "magazin_audi.optiune",
+    "pk": 10,
+    "fields": {
+      "cod": "INT-S",
+      "nume": "Interior Sport",
+      "categorie": "interior",
+      "pret": "900.00",
+      "activa": true
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 6,
+    "fields": {
+      "versiune": 6,
+      "culoare": "Alb Glacier",
+      "interior": "Stofă",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 10,
+      "pret_total": "29500.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:14:30.209Z",
+      "imagine_nume": "a3_glacier.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 7,
+    "fields": {
+      "versiune": 6,
+      "culoare": "Gri Manhattan",
+      "interior": "Piele",
+      "jante": "18\"",
+      "status": "activ",
+      "cantitate": 5,
+      "pret_total": "30000.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:19:09.628Z",
+      "imagine_nume": "a3_gri.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 8,
+    "fields": {
+      "versiune": 6,
+      "culoare": "Roșu Tango",
+      "interior": "Alcantara",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 3,
+      "pret_total": "30500.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:19:43.621Z",
+      "imagine_nume": "a3_tango.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 9,
+    "fields": {
+      "versiune": 7,
+      "culoare": "Negru Mythos",
+      "interior": "Piele",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 8,
+      "pret_total": "36000.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:20:31.718Z",
+      "imagine_nume": "a4_mythos.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 10,
+    "fields": {
+      "versiune": 7,
+      "culoare": "Alb Ibis",
+      "interior": "Alcantara",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 4,
+      "pret_total": "35800.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:20:57.480Z",
+      "imagine_nume": "a4_ibis.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 11,
+    "fields": {
+      "versiune": 7,
+      "culoare": "Gri Daytona",
+      "interior": "Piele",
+      "jante": "17\"",
+      "status": "arhivata",
+      "cantitate": 2,
+      "pret_total": "35500.00",
+      "este_stoc": false,
+      "data_creare": "2025-10-28T19:21:33.377Z",
+      "imagine_nume": "a4_gri.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 12,
+    "fields": {
+      "versiune": 8,
+      "culoare": "Albastru Firmament",
+      "interior": "Piele",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 7,
+      "pret_total": "48000.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:22:16.001Z",
+      "imagine_nume": "a6_firmament.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 13,
+    "fields": {
+      "versiune": 8,
+      "culoare": "Negru Brilliant",
+      "interior": "Stofă",
+      "jante": "18\"",
+      "status": "activ",
+      "cantitate": 5,
+      "pret_total": "47800.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:22:49.861Z",
+      "imagine_nume": "a6_negru.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 14,
+    "fields": {
+      "versiune": 8,
+      "culoare": "Gri Typhoon",
+      "interior": "Alcantara",
+      "jante": "19\"",
+      "status": "in_lucru",
+      "cantitate": 3,
+      "pret_total": "48300.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:23:34.220Z",
+      "imagine_nume": "a6_gri.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 15,
+    "fields": {
+      "versiune": 9,
+      "culoare": "Alb Glacier",
+      "interior": "Stofă",
+      "jante": "19\"",
+      "status": "activ",
+      "cantitate": 10,
+      "pret_total": "52800.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:24:08.550Z",
+      "imagine_nume": "q5_alb.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 16,
+    "fields": {
+      "versiune": 9,
+      "culoare": "Albastru Navarra",
+      "interior": "Piele",
+      "jante": "18\"",
+      "status": "activ",
+      "cantitate": 5,
+      "pret_total": "53500.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:24:40.749Z",
+      "imagine_nume": "q5_navarra.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 17,
+    "fields": {
+      "versiune": 9,
+      "culoare": "Gri Daytona",
+      "interior": "Alcantara",
+      "jante": "18\"",
+      "status": "arhivata",
+      "cantitate": 4,
+      "pret_total": "53000.00",
+      "este_stoc": false,
+      "data_creare": "2025-10-28T19:25:15.810Z",
+      "imagine_nume": "q5_gri.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 18,
+    "fields": {
+      "versiune": 10,
+      "culoare": "Gri Quantum",
+      "interior": "Piele",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 4,
+      "pret_total": "78500.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:26:12.531Z",
+      "imagine_nume": "q8_etron_gri.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 19,
+    "fields": {
+      "versiune": 10,
+      "culoare": "Alb Ibis",
+      "interior": "Alcantara",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 2,
+      "pret_total": "78800.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:26:40.614Z",
+      "imagine_nume": "q8_etron_ibis.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.configuratie",
+    "pk": 20,
+    "fields": {
+      "versiune": 10,
+      "culoare": "Negru Mythos",
+      "interior": "Piele",
+      "jante": "17\"",
+      "status": "activ",
+      "cantitate": 3,
+      "pret_total": "79000.00",
+      "este_stoc": true,
+      "data_creare": "2025-10-28T19:27:14.488Z",
+      "imagine_nume": "q8_etron_mythos.jpg",
+      "optiuni": []
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 6,
+    "fields": {
+      "optiune": 6,
+      "observatii": "",
+      "procent_reducere": "10.00",
+      "conditii_reducere": "Valabil pentru toate modelele A3 și A4 până la 31.12.",
+      "pret_final": null,
+      "data_adaugare": "2025-10-28T19:28:54.374Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 7,
+    "fields": {
+      "optiune": 8,
+      "observatii": "",
+      "procent_reducere": "5.00",
+      "conditii_reducere": "Se aplică doar pentru versiunile cu tracțiune față.",
+      "pret_final": null,
+      "data_adaugare": "2025-10-28T19:29:08.286Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 8,
+    "fields": {
+      "optiune": 9,
+      "observatii": "",
+      "procent_reducere": "12.50",
+      "conditii_reducere": "Disponibil doar pentru A4, A6, Q5, Q8.",
+      "pret_final": null,
+      "data_adaugare": "2025-10-28T19:29:20.642Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 9,
+    "fields": {
+      "optiune": 10,
+      "observatii": "",
+      "procent_reducere": "20.00",
+      "conditii_reducere": "Se aplică doar pentru configurațiile cu interior Alcantara.",
+      "pret_final": null,
+      "data_adaugare": "2025-10-28T19:29:32.190Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 10,
+    "fields": {
+      "optiune": 7,
+      "observatii": "",
+      "procent_reducere": "15.00",
+      "conditii_reducere": "Doar pentru configurațiile cu motorizare peste 2.0 TFSI / TDI.",
+      "pret_final": null,
+      "data_adaugare": "2025-10-28T19:30:22.485Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 11,
+    "fields": {
+      "optiune": 6,
+      "observatii": "",
+      "procent_reducere": "0.00",
+      "conditii_reducere": "Se aplică doar pentru configurațiile cu interior Alcantara.",
+      "pret_final": null,
+      "data_adaugare": "2025-11-09T21:31:39.940Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 12,
+    "fields": {
+      "optiune": 10,
+      "observatii": "",
+      "procent_reducere": "12.50",
+      "conditii_reducere": "Valabil pentru toate modelele A3 și A4 până la 31.12.",
+      "pret_final": "87.50",
+      "data_adaugare": "2025-11-09T22:07:48.264Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 13,
+    "fields": {
+      "optiune": 8,
+      "observatii": "",
+      "procent_reducere": "12.70",
+      "conditii_reducere": "Disponibil doar pentru A4, A6, Q5, Q8.",
+      "pret_final": "87.30",
+      "data_adaugare": "2025-11-09T22:08:44.636Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 14,
+    "fields": {
+      "optiune": 7,
+      "observatii": "",
+      "procent_reducere": "99.91",
+      "conditii_reducere": "Se aplică doar pentru configurațiile cu interior Alcantara.",
+      "pret_final": "1000.00",
+      "data_adaugare": "2025-11-09T22:41:15.003Z"
+    }
+  },
+  {
+    "model": "magazin_audi.oferta",
+    "pk": 15,
+    "fields": {
+      "optiune": 6,
+      "observatii": "",
+      "procent_reducere": "100.00",
+      "conditii_reducere": "Se aplică doar pentru configurațiile cu interior Alcantara.",
+      "pret_final": "0.00",
+      "data_adaugare": "2025-11-09T22:41:39.164Z"
+    }
+  }
+]

@@ -1,0 +1,64 @@
+{% extends "magazin_audi/baza.html" %}
+{% block content %}
+    <h1>Log cereri</h1>
+
+    <p>Total accesări: {{ total }}</p>
+    {% if accesari %}
+      <p>{{ accesari }}</p>
+    {% endif %}
+
+    {% if mesaj %}
+      <p style="color:red;"><strong>{{ mesaj }}</strong></p>
+    {% endif %}
+
+    <ul>
+      {% for c in continut %}
+        <li>{{ c }}</li>
+      {% endfor %}
+    </ul>
+
+    {% if id %}
+      <p> Rezultat id-uri: <p>
+    <ul>
+      {% for i in rez_id %}
+        <li>{{ i }}</li>
+      {% endfor %}
+    </ul> 
+    {% endif %}
+
+    {% if nr_coloane == 3 %}
+    <table border = 1> 
+      <tr>
+          <th>ID</th>
+          <th>DATA</th>
+          <th>URL</th>
+      </tr>
+      {% for d in detalii_tabel %}
+          <tr>
+              <td>{{d.id}}</td>
+              <td>{{d.data}}</td>
+              <td>{{d.url}}</td>    
+          </tr>
+      {% endfor %}
+    </table> 
+    {% endif %}
+
+    {% if nr_coloane == 2 %}
+    <table border = 1>
+      <tr>
+          <th>ID</th>
+          <th>URL</th>
+      </tr>
+      {% for d in detalii_tabel %}
+          <tr>
+              <td>{{d.id}}</td>
+              <td>{{d.url}}</td>    
+          </tr>
+      {% endfor %}
+    </table> 
+    {% endif %}
+
+    <p> Pagina cu cele mai multe accesari este: {{maxim}} <p>
+    <p> Pagina cu cele mai putine accesari este: {{minim}} <p>
+{% endblock %}
+

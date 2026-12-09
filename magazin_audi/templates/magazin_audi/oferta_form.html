@@ -1,0 +1,11 @@
+{% extends "magazin_audi/baza.html" %}
+{% block title %}Adaugă o ofertă · Audi Showroom{% endblock %}
+{% block content %}
+<div class="form-wrap"><h1>Adaugă o ofertă</h1>
+<form method="post" class="form-panel">
+  {% csrf_token %}{{ form.non_field_errors }}
+  {% for field in form %}<div class="field{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}">{{ field.as_field_group }}</div>{% endfor %}
+  <div class="actions"><button>Salvează oferta</button></div>
+</form>
+</div>
+{% endblock %}

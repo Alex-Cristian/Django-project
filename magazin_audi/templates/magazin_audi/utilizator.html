@@ -1,0 +1,25 @@
+{% extends "magazin_audi/baza.html" %}
+{% block content %}
+    <h1>Contul meu</h1>
+
+    <dl class="profile">
+        <dt>Username</dt><dd>{{ u.username|default:"—" }}</dd>
+        <dt>Nume</dt><dd>{{ u.nume|default:"—" }}</dd>
+        <dt>Email</dt><dd>{{ u.email|default:"—" }}</dd>
+        <dt>Telefon</dt><dd>{{ u.telefon|default:"—" }}</dd>
+        <dt>Județ</dt><dd>{{ u.judet|default:"—" }}</dd>
+        <dt>Oraș</dt><dd>{{ u.oras|default:"—" }}</dd>
+        <dt>Stradă</dt><dd>{{ u.strada|default:"—" }}</dd>
+        <dt>Sex</dt><dd>{{ u.sex|default:"—" }}</dd>
+        <dt>Țară</dt><dd>{{ u.tara|default:"—" }}</dd>
+        <dt>Cod poștal</dt><dd>{{ u.cod_postal|default:"—" }}</dd>
+        <dt>Vârstă</dt><dd>{{ u.varsta|default:"—" }}</dd>
+        <dt>Ocupație</dt><dd>{{ u.ocupatie|default:"—" }}</dd>
+        <dt>Descriere</dt><dd>{{ u.descriere|default:"—" }}</dd>
+
+    </dl>
+    <p>
+        <a href="{% url 'magazin_audi:schimbare_parola' %}">Schimbă parola</a>
+    </p>
+    <form method="post" action="{% url 'magazin_audi:logout' %}">{% csrf_token %}<button type="submit">Ieși din cont</button></form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "magazin_audi/baza.html" %}
+{% load static %}
+{% block title %}Audi Showroom · Acasă{% endblock %}
+{% block layout %}home{% endblock %}
+{% block content %}
+<section class="hero" id="sec1">
+  <img class="hero-photo" src="{% static 'magazin_audi/imagini/showroom.webp' %}" alt="Un Audi argintiu la ieșirea dintr-un tunel montan" fetchpriority="high">
+  <div class="shell hero-inner"><div class="hero-copy">
+    <h1>Descoperă<br> gama Audi.</h1>
+    <p>Explorează modelele, compară echipările și alege configurațiile pe care vrei să le păstrezi.</p>
+    <a class="btn light" href="{% url 'magazin_audi:produse' %}">Explorează catalogul <span aria-hidden="true">↗</span></a>
+  </div></div>
+</section>
+<section class="shell collection" id="sec2">
+  <div class="section-head"><h2>Alege caroseria</h2><a class="text-link" href="{% url 'magazin_audi:produse' %}">Toate configurațiile <span aria-hidden="true">→</span></a></div>
+  <div class="body-grid" id="sec3">
+    {% for cat in categorii %}<a class="body-card" href="{% url 'magazin_audi:categorie' cat.nume %}">
+      {% if cat.imagine %}<img src="{{ cat.imagine.url }}" alt="">{% endif %}
+      <div class="body-caption"><div><h3>{{ cat.nume }}</h3><span>{{ cat.total }} {% if cat.total == 1 %}configurație{% else %}configurații{% endif %}</span></div><b aria-hidden="true">↗</b></div>
+    </a>{% empty %}<p>Catalogul se actualizează.</p>{% endfor %}
+  </div>
+</section>{% endblock %}

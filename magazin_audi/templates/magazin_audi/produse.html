@@ -1,0 +1,22 @@
+{% extends "magazin_audi/baza.html" %}
+{% block title %}{% if configurator %}Configurator{% elif categorie %}{{ categorie.nume }}{% else %}Catalog{% endif %} · Audi Showroom{% endblock %}
+{% block content %}
+<h1>{% if configurator %}Configurator{% elif categorie %}Audi {{ categorie.nume }}{% else %}Catalog Audi{% endif %}</h1>
+{% if configurator %}<p>Alege modelul, culoarea, jantele și bugetul pentru a găsi o configurație disponibilă.</p>{% endif %}
+<details class="filters"{% if form.errors or configurator or request.GET and not request.GET.page %} open{% endif %}>
+  <summary>Filtre și sortare</summary>
+  <form method="get" class="fields">
+    {{ form.non_field_errors }}
+    {% for field in form %}<div>{{ field.as_field_group }}</div>{% endfor %}
+    <div><label for="sort">Ordonare</label><select name="sort" id="sort"><option value="">Model</option><option value="a"{% if sort == 'a' %} selected{% endif %}>Preț crescător</option><option value="d"{% if sort == 'd' %} selected{% endif %}>Preț descrescător</option></select></div>
+    <div class="actions"><button type="submit">Aplică filtrele</button><a href="{{ request.path }}">Resetează</a></div>
+  </form>
+</details>
+<p class="result-count">{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}configurație{% else %}configurații{% endif %}</p>
+<div class="vehicle-grid">{% for cfg in page_obj %}{% include "magazin_audi/card.html" %}{% empty %}<p>Nicio configurație nu corespunde filtrelor alese.</p>{% endfor %}</div>
+{% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Paginile catalogului">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">← Anterior</a>{% endif %}
+  <span>Pagina {{ page_obj.number }} din {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Următor →</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

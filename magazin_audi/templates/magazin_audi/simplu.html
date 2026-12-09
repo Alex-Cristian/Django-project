@@ -1,0 +1,9 @@
+{% extends "magazin_audi/baza.html" %}
+{% load static %}
+{% block title %}Configurațiile Audi · Audi Showroom{% endblock %}
+{% block content %}
+<h1>Cum citești o configurație Audi</h1>
+<section><h2>Model și versiune</h2><p>Modelul indică familia mașinii, de exemplu A3 sau Q5. Versiunea grupează motorizarea, transmisia și tracțiunea.</p></section>
+<section><h2>Echipare și preț</h2><p>În catalog poți deschide fiecare configurație pentru a vedea culoarea, interiorul, jantele și prețul total.</p></section>
+<a class="btn" href="{% url 'magazin_audi:configurator' %}">Deschide configuratorul →</a>
+{% endblock %}

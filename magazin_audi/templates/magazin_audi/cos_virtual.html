@@ -1,0 +1,3 @@
+{% extends "magazin_audi/baza.html" %}
+{% block title %}Selecția mea · Audi Showroom{% endblock %}
+{% block content %}<h1>Selecția mea</h1>{% if produse %}<div class="vehicle-grid">{% for cfg in produse %}{% include "magazin_audi/card.html" with removable=True %}{% endfor %}</div>{% else %}<p>Aici apar configurațiile pe care le salvezi din catalog.</p><a class="btn" href="{% url 'magazin_audi:produse' %}">Explorează catalogul →</a>{% endif %}{% endblock %}

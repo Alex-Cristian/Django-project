@@ -1,0 +1,179 @@
+{% extends "magazin_audi/baza.html" %}
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+{% block content %}
+<h1 style="color: {{ cat_culoare }}">
+    <i class="{{ cat_icon }}"></i> {{ caroserie }}
+</h1>
+
+{% if messages %}
+  {% for m in messages %}
+    <div class="alert-eroare">{{ m }}</div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="filtre-wrapper">
+  <button type="button"
+          class="toggle-filtre">
+    Filtre
+  </button>
+
+  <form id="filters-panel" method="get" class="filters-panel" aria-hidden="true" style="display:none;">
+
+    <h3>Filtre</h3>
+    {% if form.non_field_errors %}
+        <div class="alert-eroare">
+            {{ form.non_field_errors|striptags }}
+        </div>
+    {% endif %}
+
+    <label for="{{ form.model.id_for_label }}">Model</label>
+    {{ form.model }}
+    {% if form.model.errors %}
+        <small class="text-eroare">{{ form.model.errors|striptags }}</small>
+    {% endif %}
+
+    <label for="{{ form.caroserie.id_for_label }}">Caroserie</label>
+    {{ form.caroserie }}
+    {% if form.caroserie.errors %}
+        <small class="text-eroare">{{ form.caroserie.errors|striptags }}</small>
+    {% endif %}
+
+    <label for="{{ form.versiune.id_for_label }}">Versiune</label>
+    {{ form.versiune }}
+    {% if form.versiune.errors %}
+        <small class="text-eroare">{{ form.versiune.errors|striptags }}</small>
+    {% endif %}
+
+    <div>
+    <label for="{{ form.nr_elem_pag.id_for_label }}">Produse / pagină</label>
+    {{ form.nr_elem_pag }}
+    {% if form.nr_elem_pag.errors %}
+        <small class="text-eroare">{{ form.nr_elem_pag.errors|striptags }}</small>
+    {% endif %}
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="{{ form.pret_min.id_for_label }}">Preț minim</label>
+        {{ form.pret_min }}
+        {% if form.pret_min.errors %}
+            <small class="text-eroare">{{ form.pret_min.errors|striptags }}</small>
+        {% endif %}
+      </div>
+      <div>
+        <label for="{{ form.pret_max.id_for_label }}">Preț maxim</label>
+        {{ form.pret_max }}
+        {% if form.pret_max.errors %}
+            <small class="text-eroare">{{ form.pret_max.errors|striptags }}</small>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Aplică</button>
+      <a href="{{ reset_url }}" class="reset" onclick="return confirm('Resetezi filtrele? Valorile introduse se pierd.');">Reset</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const wrapper = document.querySelector('.filtre-wrapper');
+    const btn = document.querySelector('.toggle-filtre');
+    const panel = document.getElementById('filters-panel');
+
+    if (!wrapper || !btn || !panel) return;
+
+    function open() {
+      wrapper.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      panel.setAttribute('aria-hidden', 'false');
+      panel.style.display = 'grid';  
+    }
+    function close() {
+      wrapper.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      panel.setAttribute('aria-hidden', 'true');
+      panel.style.display = 'none';   
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      wrapper.classList.contains('is-open') ? close() : open();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrapper.contains(e.target)) close();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("id_nr_elem_pag"); 
+    if (!input) return;
+
+    const initial = input.value;  
+
+    input.addEventListener("change", () => {
+        if (input.value !== initial) {
+            alert("Ați schimbat numărul de produse pe pagină. Este posibil să pierdeți produse.");
+        }
+    });
+});
+</script>
+
+
+
+<div class="produse-grid">
+    {% for cfg in page_obj.object_list %}
+    <div class="card-produs">
+        <div class="card-img">
+        {% if cfg.imagine_nume %}
+            <img src="{% static 'magazin_audi/imagini/' %}{{ cfg.imagine_nume }}" alt="{{ cfg.versiune.model.nume }} {{ cfg.versiune.nume }}">
+        {% else %}
+            <img src="{% static 'magazin_audi/imagini/placeholder_car.jpg' %}" alt="Imagine indisponibilă">
+        {% endif %}
+        </div>
+
+        <div class="card-body">
+        <h3 class="card-titlu">
+            <a href="{% url 'magazin_audi:produs_detaliu' cfg.id %}">
+            {{ cfg.versiune.model.nume }} {{ cfg.versiune.nume }} - {{ cfg.culoare }}
+            </a>
+        </h3>
+
+        <div class="card-meta">
+            <span class="badge" style="background-color: {{ cat_culoare }}">
+            <i class="{{ cat_icon }}"></i> {{ cfg.versiune.model.categorie.nume }}
+            </span>
+        </div>
+
+        <p class="pret">{{ cfg.pret_total }} €</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nu există produse în această categorie.</p>
+    {% endfor %}
+</div>
+
+<nav class="paginare" aria-label="Navigare pagini">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{{ querystring_fara_page }}" class="btn-nav">Anterior</a>
+  {% endif %}
+
+  <span class="nr-pag">Pagina {{ page_obj.number }} din {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{{ querystring_fara_page }}" class="btn-nav">Următor</a>
+  {% endif %}
+</nav>
+
+{% endblock %}

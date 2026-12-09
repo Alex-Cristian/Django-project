@@ -1,0 +1,3 @@
+{% extends "magazin_audi/baza.html" %}
+{% block title %}Oferte · Audi Showroom{% endblock %}
+{% block content %}<h1>Oferte de echipare</h1><div class="offers">{% for oferta in oferte %}<article><strong class="discount">−{{ oferta.procent_reducere|floatformat:"-2" }}%</strong><h2>{{ oferta.optiune.nume }}</h2>{% if oferta.conditii_reducere %}<p>{{ oferta.conditii_reducere }}</p>{% endif %}{% if oferta.observatii %}<p>{{ oferta.observatii }}</p>{% endif %}{% if oferta.pret_final != None %}<strong>{{ oferta.pret_final|floatformat:"-2g" }} €</strong>{% endif %}</article>{% empty %}<p>Nu sunt oferte disponibile momentan.</p>{% endfor %}</div>{% endblock %}
