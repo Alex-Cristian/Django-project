@@ -1,0 +1,98 @@
+name: Test and deploy Audi Showroom
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: showroom-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: ci-postgres
+      PGDATABASE: postgres
+      DJANGO_SECRET_KEY: ephemeral-ci-key
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Run Django tests with PostgreSQL
+        run: |
+          psql -d template1 -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA django'
+          python manage.py test --verbosity 2
+      - name: Check the read-only catalogue used in Azure
+        env:
+          WEBSITE_HOSTNAME: localhost
+          SHOWROOM_DEMO: '1'
+          CATALOG_STORAGE_URL: https://staudishowroom.blob.core.windows.net
+        run: |
+          python - <<'PY'
+          from dealership_audi.wsgi import application
+          from django.test import Client
+
+          client = Client(HTTP_HOST="localhost")
+          home = client.get("/", follow=True)
+          assert home.status_code == 200
+          assert b"/catalog-media/categorii/suv.jpg" in home.content
+          assert client.get("/magazin_audi/produse/").status_code == 200
+          PY
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Package the tested revision
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/showroom.zip" HEAD -- \
+            manage.py requirements.txt dealership_audi magazin_audi demo
+      - name: Sign in to Azure with GitHub OIDC
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy to App Service
+        run: |
+          az webapp deploy --resource-group rg-audi-showroom --name audi-showroom \
+            --src-path "$RUNNER_TEMP/showroom.zip" --type zip --output none
+      - name: Verify the live catalogue and its Blob Storage images
+        env:
+          SHOWROOM_URL: https://audi-showroom-gub2aqambfexchcg.francecentral-01.azurewebsites.net
+        run: |
+          curl --fail --location --retry 5 "$SHOWROOM_URL/" --output "$RUNNER_TEMP/home.html"
+          for model in hatchback sedan suv; do
+            image="/catalog-media/categorii/$model.jpg"
+            grep -Fq "$image" "$RUNNER_TEMP/home.html"
+            curl --fail --retry 5 "$SHOWROOM_URL$image" --output "$RUNNER_TEMP/$model.jpg"
+            cmp "demo/media/categorii/$model.jpg" "$RUNNER_TEMP/$model.jpg"
+          done
