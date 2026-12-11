@@ -5,7 +5,10 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.views.generic import RedirectView
 
+from .health import health
+
 urlpatterns = [
+    path("health/", health, name="health"),
     path("", RedirectView.as_view(pattern_name="magazin_audi:index")),
     path('admin/', admin.site.urls),
     path('magazin_audi/', include("magazin_audi.urls")),

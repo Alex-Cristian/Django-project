@@ -1,7 +1,10 @@
 from django.urls import include, path
 from django.views.generic import RedirectView
 
+from .health import health
+
 urlpatterns = [
+    path("health/", health, name="health"),
     path("", RedirectView.as_view(pattern_name="magazin_audi:index")),
     path("magazin_audi/", include("magazin_audi.demo_urls")),
 ]
